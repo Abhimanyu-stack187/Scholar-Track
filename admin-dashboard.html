@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ScholarTrack — Admin Dashboard</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="dashboard-body">
+
+  <nav class="navbar">
+    <div class="nav-logo">
+      <div class="logo-icon">🏛️</div>
+      <span class="logo-text">ScholarTrack Admin</span>
+    </div>
+    <div class="nav-right">
+      <div class="nav-user">
+        <div class="user-avatar" id="userAvatar">A</div>
+        <span class="user-name" id="userName">Admin</span>
+      </div>
+      <button class="logout-btn" onclick="handleLogout()">Logout</button>
+    </div>
+  </nav>
+
+  <div class="dash-container">
+
+    <div class="dash-header admin-hero">
+      <div>
+        <p class="hero-kicker">ScholarTrack Control Room</p>
+        <h1 class="dash-title">Admin Dashboard</h1>
+        <p class="dash-subtitle">Verify scholarship documents and manage visit bookings from one clean workspace.</p>
+      </div>
+      <div class="admin-stats">
+        <div class="stat-pill">
+          <span class="stat-dot pending"></span>
+          <span id="statPending">0</span> Pending
+        </div>
+        <div class="stat-pill">
+          <span class="stat-dot approved"></span>
+          <span id="statApproved">0</span> Approved
+        </div>
+        <div class="stat-pill">
+          <span class="stat-dot rejected"></span>
+          <span id="statRejected">0</span> Rejected
+        </div>
+      </div>
+    </div>
+
+    <div class="admin-view-tabs">
+      <button class="admin-view-btn active" id="viewVerificationBtn" onclick="switchAdminView('verification')">
+        Document Verification
+      </button>
+      <button class="admin-view-btn" id="viewBookingsBtn" onclick="switchAdminView('bookings')">
+        Booked Slots
+      </button>
+    </div>
+
+    <div class="dash-alert" id="dashAlert" style="display:none"></div>
+
+    <section class="admin-panel active" id="verificationPanel">
+      <div class="panel-toolbar">
+        <div>
+          <h2>Document Verification</h2>
+          <p>Open a student profile, review every upload, then approve or reject documents.</p>
+        </div>
+        <div class="filter-tabs">
+          <button class="filter-btn active" onclick="filterStudents('all', this)">All Students</button>
+          <button class="filter-btn" onclick="filterStudents('pending', this)">Pending</button>
+          <button class="filter-btn" onclick="filterStudents('approved', this)">Approved</button>
+          <button class="filter-btn" onclick="filterStudents('rejected', this)">Rejected</button>
+        </div>
+      </div>
+
+      <div id="studentsList">
+        <div class="loading-state">
+          <span class="loading-spinner"></span>
+          <p>Loading students...</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="admin-panel" id="bookingsPanel">
+      <div class="panel-toolbar">
+        <div>
+          <h2>Booked Slots</h2>
+          <p>Confirmed visit bookings appear here after students reserve a date and time.</p>
+        </div>
+        <button class="filter-btn" onclick="loadStudents()">Refresh</button>
+      </div>
+      <div id="slotsList">
+        <div class="empty-state"><span>📅</span><p>No booked slots yet</p></div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- MODAL -->
+  <div class="modal-overlay" id="modalOverlay" onclick="closeModal()">
+    <div class="modal-box" onclick="event.stopPropagation()">
+
+      <div class="modal-header">
+        <div>
+          <h2 class="modal-title" id="modalStudentName">Student Name</h2>
+          <p class="modal-subtitle" id="modalStudentInfo">PRN • College</p>
+        </div>
+        <button class="modal-close" onclick="closeModal()">✕</button>
+      </div>
+
+      <!-- OVERALL STATUS -->
+      <div class="modal-overall-status" id="modalOverallStatus"></div>
+
+      <!-- DOCS LIST -->
+      <div class="modal-docs" id="modalDocs"></div>
+
+      <!-- SAVE BUTTON -->
+      <div class="modal-actions" id="modalActions">
+        <button class="action-btn approve-btn" id="saveVerificationBtn" onclick="saveVerification()">
+          💾 Save Verification
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="js/firebase.js" type="module"></script>
+  <script src="js/admin.js" type="module"></script>
+</body>
+</html>

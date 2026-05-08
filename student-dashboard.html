@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ScholarTrack — Student Dashboard</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="dashboard-body">
+
+  <nav class="navbar">
+    <div class="nav-logo">
+      <div class="logo-icon">🎓</div>
+      <span class="logo-text">ScholarTrack</span>
+    </div>
+    <div class="nav-right">
+      <div class="nav-user">
+        <div class="user-avatar" id="userAvatar">S</div>
+        <span class="user-name" id="userName">Student</span>
+      </div>
+      <a class="logout-btn" id="navSlotLink" href="slot-booking.html" style="display:none; text-decoration:none;">Book Slot</a>
+      <button class="logout-btn" onclick="handleLogout()">Logout</button>
+    </div>
+  </nav>
+
+  <div class="dash-container">
+
+    <div class="dash-header student-hero">
+      <div>
+        <p class="hero-kicker">Student Workspace</p>
+        <h1 class="dash-title" id="dashboardTitle">Document Submission</h1>
+        <p class="dash-subtitle" id="dashboardSubtitle">Upload all required documents for scholarship verification</p>
+      </div>
+      <div class="overall-status" id="overallStatus">
+        <span class="status-dot pending"></span>
+        <span>Submission Pending</span>
+      </div>
+    </div>
+
+    <div class="dash-alert" id="dashAlert" style="display:none"></div>
+    <div id="studentState"></div>
+
+    <div class="docs-grid">
+
+      <div class="doc-card" id="card-aadhaar">
+        <div class="doc-header">
+          <div class="doc-icon">🪪</div>
+          <div class="doc-info">
+            <h3>Aadhaar Card</h3>
+            <p>Front & back side (JPG/PNG only)</p>
+          </div>
+          <div class="doc-badge" id="badge-aadhaar">Required</div>
+        </div>
+        <div class="upload-area" id="uploadArea-aadhaar" onclick="triggerUpload('aadhaar')">
+          <div class="upload-placeholder" id="placeholder-aadhaar">
+            <span class="upload-icon">📤</span>
+            <span class="upload-text">Click to upload</span>
+            <span class="upload-hint">Max 5MB — JPG, PNG only</span>
+          </div>
+          <div class="upload-preview" id="preview-aadhaar" style="display:none">
+            <span class="preview-icon">🖼️</span>
+            <span class="preview-name" id="previewName-aadhaar"></span>
+            <button class="remove-btn" onclick="removeFile('aadhaar', event)">✕</button>
+          </div>
+        </div>
+        <input type="file" id="file-aadhaar" accept=".jpg,.jpeg,.png" style="display:none" onchange="handleFile('aadhaar', this)">
+        <div class="upload-progress" id="progress-aadhaar" style="display:none">
+          <div class="progress-bar"><div class="progress-fill" id="fill-aadhaar"></div></div>
+          <span class="progress-text" id="progressText-aadhaar">Uploading...</span>
+        </div>
+      </div>
+
+      <div class="doc-card" id="card-income">
+        <div class="doc-header">
+          <div class="doc-icon">📋</div>
+          <div class="doc-info">
+            <h3>Income Certificate</h3>
+            <p>Issued by Tehsildar / SDO (JPG/PNG only)</p>
+          </div>
+          <div class="doc-badge" id="badge-income">Required</div>
+        </div>
+        <div class="upload-area" id="uploadArea-income" onclick="triggerUpload('income')">
+          <div class="upload-placeholder" id="placeholder-income">
+            <span class="upload-icon">📤</span>
+            <span class="upload-text">Click to upload</span>
+            <span class="upload-hint">Max 5MB — JPG, PNG only</span>
+          </div>
+          <div class="upload-preview" id="preview-income" style="display:none">
+            <span class="preview-icon">🖼️</span>
+            <span class="preview-name" id="previewName-income"></span>
+            <button class="remove-btn" onclick="removeFile('income', event)">✕</button>
+          </div>
+        </div>
+        <input type="file" id="file-income" accept=".jpg,.jpeg,.png" style="display:none" onchange="handleFile('income', this)">
+        <div class="upload-progress" id="progress-income" style="display:none">
+          <div class="progress-bar"><div class="progress-fill" id="fill-income"></div></div>
+          <span class="progress-text" id="progressText-income">Uploading...</span>
+        </div>
+      </div>
+
+      <div class="doc-card" id="card-caste">
+        <div class="doc-header">
+          <div class="doc-icon">📜</div>
+          <div class="doc-info">
+            <h3>Caste Certificate</h3>
+            <p>Issued by competent authority (JPG/PNG only)</p>
+          </div>
+          <div class="doc-badge" id="badge-caste">Required</div>
+        </div>
+        <div class="upload-area" id="uploadArea-caste" onclick="triggerUpload('caste')">
+          <div class="upload-placeholder" id="placeholder-caste">
+            <span class="upload-icon">📤</span>
+            <span class="upload-text">Click to upload</span>
+            <span class="upload-hint">Max 5MB — JPG, PNG only</span>
+          </div>
+          <div class="upload-preview" id="preview-caste" style="display:none">
+            <span class="preview-icon">🖼️</span>
+            <span class="preview-name" id="previewName-caste"></span>
+            <button class="remove-btn" onclick="removeFile('caste', event)">✕</button>
+          </div>
+        </div>
+        <input type="file" id="file-caste" accept=".jpg,.jpeg,.png" style="display:none" onchange="handleFile('caste', this)">
+        <div class="upload-progress" id="progress-caste" style="display:none">
+          <div class="progress-bar"><div class="progress-fill" id="fill-caste"></div></div>
+          <span class="progress-text" id="progressText-caste">Uploading...</span>
+        </div>
+      </div>
+
+      <div class="doc-card" id="card-marksheet">
+        <div class="doc-header">
+          <div class="doc-icon">📊</div>
+          <div class="doc-info">
+            <h3>Latest Marksheet</h3>
+            <p>Previous year / semester marksheet (JPG/PNG only)</p>
+          </div>
+          <div class="doc-badge" id="badge-marksheet">Required</div>
+        </div>
+        <div class="upload-area" id="uploadArea-marksheet" onclick="triggerUpload('marksheet')">
+          <div class="upload-placeholder" id="placeholder-marksheet">
+            <span class="upload-icon">📤</span>
+            <span class="upload-text">Click to upload</span>
+            <span class="upload-hint">Max 5MB — JPG, PNG only</span>
+          </div>
+          <div class="upload-preview" id="preview-marksheet" style="display:none">
+            <span class="preview-icon">🖼️</span>
+            <span class="preview-name" id="previewName-marksheet"></span>
+            <button class="remove-btn" onclick="removeFile('marksheet', event)">✕</button>
+          </div>
+        </div>
+        <input type="file" id="file-marksheet" accept=".jpg,.jpeg,.png" style="display:none" onchange="handleFile('marksheet', this)">
+        <div class="upload-progress" id="progress-marksheet" style="display:none">
+          <div class="progress-bar"><div class="progress-fill" id="fill-marksheet"></div></div>
+          <span class="progress-text" id="progressText-marksheet">Uploading...</span>
+        </div>
+      </div>
+
+      <div class="doc-card" id="card-bank">
+        <div class="doc-header">
+          <div class="doc-icon">🏦</div>
+          <div class="doc-info">
+            <h3>Bank Passbook</h3>
+            <p>First page with account details (JPG/PNG only)</p>
+          </div>
+          <div class="doc-badge" id="badge-bank">Required</div>
+        </div>
+        <div class="upload-area" id="uploadArea-bank" onclick="triggerUpload('bank')">
+          <div class="upload-placeholder" id="placeholder-bank">
+            <span class="upload-icon">📤</span>
+            <span class="upload-text">Click to upload</span>
+            <span class="upload-hint">Max 5MB — JPG, PNG only</span>
+          </div>
+          <div class="upload-preview" id="preview-bank" style="display:none">
+            <span class="preview-icon">🖼️</span>
+            <span class="preview-name" id="previewName-bank"></span>
+            <button class="remove-btn" onclick="removeFile('bank', event)">✕</button>
+          </div>
+        </div>
+        <input type="file" id="file-bank" accept=".jpg,.jpeg,.png" style="display:none" onchange="handleFile('bank', this)">
+        <div class="upload-progress" id="progress-bank" style="display:none">
+          <div class="progress-bar"><div class="progress-fill" id="fill-bank"></div></div>
+          <span class="progress-text" id="progressText-bank">Uploading...</span>
+        </div>
+      </div>
+
+      <div class="doc-card" id="card-photo">
+        <div class="doc-header">
+          <div class="doc-icon">🖼️</div>
+          <div class="doc-info">
+            <h3>Passport Photo</h3>
+            <p>Recent passport size photo (JPG/PNG only)</p>
+          </div>
+          <div class="doc-badge" id="badge-photo">Required</div>
+        </div>
+        <div class="upload-area" id="uploadArea-photo" onclick="triggerUpload('photo')">
+          <div class="upload-placeholder" id="placeholder-photo">
+            <span class="upload-icon">📤</span>
+            <span class="upload-text">Click to upload</span>
+            <span class="upload-hint">Max 2MB — JPG, PNG only</span>
+          </div>
+          <div class="upload-preview" id="preview-photo" style="display:none">
+            <span class="preview-icon">🖼️</span>
+            <span class="preview-name" id="previewName-photo"></span>
+            <button class="remove-btn" onclick="removeFile('photo', event)">✕</button>
+          </div>
+        </div>
+        <input type="file" id="file-photo" accept=".jpg,.jpeg,.png" style="display:none" onchange="handleFile('photo', this)">
+        <div class="upload-progress" id="progress-photo" style="display:none">
+          <div class="progress-bar"><div class="progress-fill" id="fill-photo"></div></div>
+          <span class="progress-text" id="progressText-photo">Uploading...</span>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="submit-section">
+      <div class="submit-info">
+        <span id="uploadCount">0</span> of 6 documents uploaded
+      </div>
+      <button class="submit-btn" id="submitBtn" onclick="handleSubmit()" disabled>
+        Submit for Verification
+      </button>
+    </div>
+
+  </div>
+
+  <script src="js/firebase.js" type="module"></script>
+  <script src="js/student.js" type="module"></script>
+</body>
+</html>

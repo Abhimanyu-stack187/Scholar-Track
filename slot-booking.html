@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ScholarTrack — Book Slot</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="dashboard-body">
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="nav-logo">
+      <div class="logo-icon">🎓</div>
+      <span class="logo-text">ScholarTrack</span>
+    </div>
+    <div class="nav-right">
+      <div class="nav-user">
+        <div class="user-avatar" id="userAvatar">S</div>
+        <span class="user-name" id="userName">Student</span>
+      </div>
+      <button class="logout-btn" onclick="handleLogout()">Logout</button>
+    </div>
+  </nav>
+
+  <div class="dash-container">
+
+    <!-- HEADER -->
+    <div class="dash-header slot-hero">
+      <div>
+        <p class="hero-kicker">Final Step</p>
+        <h1 class="dash-title">Book Your Slot</h1>
+        <p class="dash-subtitle">Choose a calm visit window for original document verification at your college office.</p>
+      </div>
+      <div class="overall-status" id="bookingStatus">
+        <span class="status-dot approved"></span>
+        <span>Documents Approved</span>
+      </div>
+    </div>
+
+    <!-- ALERT -->
+    <div class="dash-alert" id="dashAlert" style="display:none"></div>
+
+    <!-- BOOKED SLOT -->
+    <div class="booked-card" id="bookedCard" style="display:none">
+      <div class="booked-icon">🎉</div>
+      <div class="booked-info">
+        <h3>Slot Booked Successfully!</h3>
+        <p id="bookedDetails">Your slot details will appear here</p>
+      </div>
+      <button class="cancel-slot-btn" onclick="cancelSlot()">Cancel Slot</button>
+    </div>
+
+    <!-- SLOT BOOKING -->
+    <div id="bookingSection" class="booking-layout">
+      <main class="booking-workspace">
+        <div class="booking-step">
+          <div class="step-number">1</div>
+          <div>
+            <h2 class="slot-section-title">Select Date</h2>
+            <p class="slot-section-sub">Only upcoming working days are shown.</p>
+          </div>
+        </div>
+        <div class="date-grid" id="dateGrid"></div>
+
+        <div class="slot-section" id="timeSection" style="display:none">
+          <div class="booking-step">
+            <div class="step-number">2</div>
+            <div>
+              <h2 class="slot-section-title">Select Time Slot</h2>
+              <p class="slot-section-sub" id="selectedDateLabel"></p>
+            </div>
+          </div>
+          <div class="time-grid" id="timeGrid"></div>
+        </div>
+      </main>
+
+      <aside class="booking-summary-panel">
+        <div class="summary-badge">Ready for Visit</div>
+        <h2>Visit Summary</h2>
+        <p>Once confirmed, this booking will appear in the admin dashboard under Booked Slots.</p>
+
+        <div class="confirm-card" id="confirmSection" style="display:none">
+          <h3>Confirm Your Booking</h3>
+          <div class="confirm-details">
+            <div class="confirm-row">
+              <span>Date</span>
+              <strong id="confirmDate">—</strong>
+            </div>
+            <div class="confirm-row">
+              <span>Time</span>
+              <strong id="confirmTime">—</strong>
+            </div>
+            <div class="confirm-row">
+              <span>Location</span>
+              <strong>Scholarship Office, Ground Floor</strong>
+            </div>
+          </div>
+          <button class="submit-btn" id="confirmBtn" onclick="confirmBooking()">Confirm Booking</button>
+        </div>
+
+        <div class="visit-checklist">
+          <h3>Bring These</h3>
+          <p>Original documents</p>
+          <p>College ID card</p>
+          <p>Registered mobile number</p>
+        </div>
+      </aside>
+
+    </div>
+
+  </div>
+
+  <script src="js/firebase.js" type="module"></script>
+  <script src="js/slot.js" type="module"></script>
+</body>
+</html>

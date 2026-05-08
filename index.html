@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ScholarTrack</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- LEFT PANEL -->
+  <div class="left-panel">
+    <div class="logo-mark">
+      <div class="logo-icon">🎓</div>
+      <span class="logo-text">ScholarTrack</span>
+    </div>
+
+    <div class="hero-badge">🏛️ Maharashtra Scholarship Portal</div>
+
+    <h1 class="hero-title">Scholarship<br><em>made simple,</em><br>finally.</h1>
+
+    <p class="hero-desc">
+      Submit documents online, get verified instantly, and book your college visit slot — no more standing in queues for hours.
+    </p>
+
+    <div class="features-list">
+      <div class="feature-item">
+        <div class="feature-icon blue">📄</div>
+        <div class="feature-text">
+          <h4>Online Document Submission</h4>
+          <p>Upload Aadhaar, income cert, caste cert & more</p>
+        </div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon amber">✅</div>
+        <div class="feature-text">
+          <h4>Admin Verification</h4>
+          <p>Know within hours if documents are approved</p>
+        </div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon green">📅</div>
+        <div class="feature-text">
+          <h4>Smart Slot Booking</h4>
+          <p>Pick your college visit time — no crowds</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RIGHT PANEL -->
+  <div class="right-panel">
+    <div class="auth-box">
+
+      <!-- ROLE SELECTOR -->
+      <div class="role-selector">
+        <button class="role-btn active" id="roleStudent" onclick="setRole('student')">
+          <span>🎓</span> Student
+        </button>
+        <button class="role-btn" id="roleAdmin" onclick="setRole('admin')">
+          <span>🏛️</span> Admin
+        </button>
+      </div>
+
+      <!-- TABS -->
+      <div class="tab-row">
+        <button class="tab-btn active" id="tabLogin" onclick="switchTab('login')">Login</button>
+        <button class="tab-btn" id="tabRegister" onclick="switchTab('register')">Register</button>
+      </div>
+
+      <!-- ALERT BOX -->
+      <div class="alert-box" id="alertBox">
+        <span id="alertIcon">⚠️</span>
+        <span id="alertMsg"></span>
+      </div>
+
+      <!-- LOGIN FORM -->
+      <div class="form-view active" id="viewLogin">
+        <div class="form-heading">
+          <h3 id="loginTitle">Student Login</h3>
+          <p id="loginSubtitle">Welcome back! Enter your credentials</p>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label">Email Address</label>
+          <div class="field-wrap">
+            <span class="field-icon">✉️</span>
+            <input type="email" id="loginEmail" placeholder="yourname@email.com" oninput="clearErr('loginEmail')">
+          </div>
+          <div class="field-error" id="errLoginEmail">Enter a valid email address</div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label">Password</label>
+          <div class="field-wrap">
+            <span class="field-icon">🔒</span>
+            <input type="password" id="loginPassword" placeholder="Enter your password" oninput="clearErr('loginPassword')">
+            <button class="pw-toggle" onclick="togglePw('loginPassword', this)" type="button">👁️</button>
+          </div>
+          <div class="field-error" id="errLoginPassword">Password is required</div>
+        </div>
+
+        <div style="text-align:right; margin-bottom:8px;">
+          <a href="#" class="forgot-link">Forgot password?</a>
+        </div>
+
+        <button class="submit-btn" id="loginBtn" onclick="handleLogin()">Login to ScholarTrack</button>
+      </div>
+
+      <!-- REGISTER FORM -->
+      <div class="form-view" id="viewRegister">
+        <div class="form-heading">
+          <h3 id="registerTitle">Create Account</h3>
+          <p>Register to start your scholarship process</p>
+        </div>
+
+        <div class="two-col">
+          <div class="field-group">
+            <label class="field-label">First Name</label>
+            <div class="field-wrap">
+              <span class="field-icon">👤</span>
+              <input type="text" id="regFirstName" placeholder="Rahul" oninput="clearErr('regFirstName')">
+            </div>
+            <div class="field-error" id="errRegFirstName">Enter first name</div>
+          </div>
+          <div class="field-group">
+            <label class="field-label">Last Name</label>
+            <div class="field-wrap">
+              <span class="field-icon">👤</span>
+              <input type="text" id="regLastName" placeholder="Sharma" oninput="clearErr('regLastName')">
+            </div>
+            <div class="field-error" id="errRegLastName">Enter last name</div>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label">Email Address</label>
+          <div class="field-wrap">
+            <span class="field-icon">✉️</span>
+            <input type="email" id="regEmail" placeholder="yourname@email.com" oninput="clearErr('regEmail')">
+          </div>
+          <div class="field-error" id="errRegEmail">Enter a valid email</div>
+        </div>
+
+        <!-- STUDENT ONLY FIELDS -->
+        <div id="studentFields">
+          <div class="field-group">
+            <label class="field-label">PRN / Enrollment No.</label>
+            <div class="field-wrap">
+              <span class="field-icon">🪪</span>
+              <input type="text" id="regPRN" placeholder="e.g. 2024001234" oninput="clearErr('regPRN')">
+            </div>
+            <div class="field-error" id="errRegPRN">Enter your PRN number</div>
+          </div>
+          <div class="field-group">
+            <label class="field-label">College / Institute</label>
+            <div class="field-wrap">
+              <span class="field-icon">🏫</span>
+              <select id="regCollege">
+                <option value="">— Select your college —</option>
+                <option>COEP Technological University, Pune</option>
+                <option>Savitribai Phule Pune University</option>
+                <option>MIT World Peace University</option>
+                <option>Fergusson College, Pune</option>
+                <option>VJTI Mumbai</option>
+                <option>Government College of Engineering, Aurangabad</option>
+                <option>Other</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- ADMIN ONLY FIELDS -->
+        <div id="adminFields" style="display:none">
+          <div class="field-group">
+            <label class="field-label">Employee ID</label>
+            <div class="field-wrap">
+              <span class="field-icon">🪪</span>
+              <input type="text" id="regEmpId" placeholder="e.g. MAHA2024001">
+            </div>
+          </div>
+          <div class="field-group">
+            <label class="field-label">Department</label>
+            <div class="field-wrap">
+              <span class="field-icon">🏛️</span>
+              <input type="text" id="regDept" placeholder="e.g. Social Welfare Dept.">
+            </div>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label">Password</label>
+          <div class="field-wrap">
+            <span class="field-icon">🔒</span>
+            <input type="password" id="regPassword" placeholder="Min 8 characters" oninput="checkStrength(); clearErr('regPassword')">
+            <button class="pw-toggle" onclick="togglePw('regPassword', this)" type="button">👁️</button>
+          </div>
+          <div class="pw-strength">
+            <span id="ps1"></span><span id="ps2"></span><span id="ps3"></span><span id="ps4"></span>
+          </div>
+          <div class="field-error" id="errRegPassword">Password must be at least 8 characters</div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label">Confirm Password</label>
+          <div class="field-wrap">
+            <span class="field-icon">🔒</span>
+            <input type="password" id="regConfirm" placeholder="Repeat password" oninput="clearErr('regConfirm')">
+          </div>
+          <div class="field-error" id="errRegConfirm">Passwords do not match</div>
+        </div>
+
+        <button class="submit-btn" id="registerBtn" onclick="handleRegister()">Create Account</button>
+      </div>
+
+      <div class="footer-note">
+        By continuing you agree to the <a href="#">Terms of Service</a>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="js/firebase.js" type="module"></script>
+  <script src="js/auth.js" type="module"></script>
+</body>
+</html>
